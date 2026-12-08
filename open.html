@@ -45,6 +45,8 @@
   var chain = params.get("c");
   var safe = /^[A-Za-z0-9_-]{1,80}$/;
   var open = document.getElementById("open");
+  var inviter = params.get("i");
+  var storeBtn = document.getElementById("store");
 
   if (drop && safe.test(drop)) {
     open.href = "pulsedrop://drop?id=" + encodeURIComponent(drop);
@@ -52,6 +54,15 @@
     open.href = "pulsedrop://chain?id=" + encodeURIComponent(chain);
     document.getElementById("title").textContent = "Join an Echo chain";
     document.getElementById("text").textContent = "Add yours to the chain in PulseDrop.";
+  } else if (inviter && /^[A-Za-z0-9_.]{3,30}$/.test(inviter)) {
+    document.getElementById("title").textContent = "@" + inviter + " invited you";
+    document.getElementById("text").textContent = "Share photos with sound, just with the people you pick. Get PulseDrop and your invite is added for you.";
+    open.style.display = "none";
+    // Copy the invite so the app can fill in "Invited by" when they sign up.
+    storeBtn.addEventListener("click", function () {
+      var token = "pulsedrop-invite:" + inviter.toLowerCase();
+      try { navigator.clipboard.writeText(token); } catch (e) {}
+    });
   } else {
     open.href = "pulsedrop://";
   }
